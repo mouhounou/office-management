@@ -38,6 +38,13 @@ export const tokenStore = {
 
 export const api = axios.create({ baseURL: API_URL, timeout: 20000, withCredentials: true });
 
+// Mode démo (`npm run dev:demo`) : données fictives, aucun appel réseau. La
+// condition est figée au build, ce code est donc absent des autres modes.
+if (import.meta.env.MODE === "demo") {
+  api.defaults.adapter = async (config) =>
+    (await import("@/demo/adapter")).demoAdapter(config);
+}
+
 api.interceptors.request.use((config) => {
   const token = tokenStore.get();
   if (token) config.headers.Authorization = `Bearer ${token}`;

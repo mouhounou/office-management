@@ -7,7 +7,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
-  server: { port: 5173 },
+  // « .. » : le mode démo lit ses données dans demo/, à la racine du dépôt.
+  server: { port: 5173, fs: { allow: [".."] } },
   build: {
     rollupOptions: {
       output: {

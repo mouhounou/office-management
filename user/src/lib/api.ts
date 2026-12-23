@@ -44,6 +44,13 @@ export const api = axios.create({
   headers: { "Content-Type": "application/json" },
 });
 
+// Mode démo (`npm run dev:demo`) : données fictives, aucun appel réseau. La
+// condition est figée au build, ce code est donc absent des autres modes.
+if (import.meta.env.MODE === "demo") {
+  api.defaults.adapter = async (config) =>
+    (await import("@/demo/adapter")).demoAdapter(config);
+}
+
 api.interceptors.request.use((config) => {
   const token = memberToken.get();
   if (token) config.headers.Authorization = `Bearer ${token}`;

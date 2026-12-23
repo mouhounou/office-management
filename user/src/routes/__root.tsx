@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -182,6 +182,9 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Toaster } from "@/components/ui/sonner";
 import { AccountProvider } from "@/lib/account-context";
 
+// Absent des builds normaux : voir demo/README.md.
+const DemoBar = import.meta.env.MODE === "demo" ? lazy(() => import("@/demo/DemoBar")) : null;
+
 declare global {
   interface Window {
     /** Posé par scripts/postbuild.mjs dans _shell.html et 404.html. */
@@ -239,6 +242,11 @@ function RootComponent() {
           </div>
         )}
         <Toaster richColors position="top-right" />
+        {DemoBar && hydrated && (
+          <Suspense>
+            <DemoBar />
+          </Suspense>
+        )}
       </AccountProvider>
     </QueryClientProvider>
   );

@@ -35,6 +35,8 @@ export default defineConfig({
   // configuration Lovable impose "::" (IPv6), absent de certains environnements.
   vite: {
     preview: { host: "127.0.0.1" },
+    // Le mode démo lit ses données dans demo/, à la racine du dépôt.
+    server: { fs: { allow: [".."] } },
     // dist/ = le site à mettre en ligne ; le rendu serveur, utilisé seulement
     // pour pré-générer les pages, reste à part.
     environments: {
